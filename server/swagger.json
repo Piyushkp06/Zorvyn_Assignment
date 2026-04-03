@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Finance Data Dashboard API",
+    "version": "1.0.0",
+    "description": "API documentation for the Finance Dashboard System."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login User",
+        "description": "Authenticates user and returns JWT in HTTP-Only Cookie",
+        "responses": {
+          "200": {
+            "description": "Successful Login"
+          }
+        }
+      }
+    },
+    "/api/records": {
+      "get": {
+        "summary": "Get all records",
+        "description": "Retrieves records supporting search, filters, pagination.",
+        "responses": {
+          "200": {
+            "description": "Successful execution"
+          }
+        }
+      }
+    }
+  }
+}

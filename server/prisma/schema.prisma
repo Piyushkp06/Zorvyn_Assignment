@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User Roles mapping to the assignment constraints
+enum Role {
+  VIEWER   // Can only view dashboard data
+  ANALYST  // Can view records and access insights
+  ADMIN    // Can create, update, and manage records and users
+}
+
+enum RecordType {
+  INCOME
+  EXPENSE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  password  String   // Will store hashed password
+  role      Role     @default(VIEWER)
+  isActive  Boolean  @default(true)
+  
+  // A user can create/own multiple records (for auditing/ownership)
+  // Even if admins manage them, we track who owns the financial entry
+  records   Record[] 
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Record {
+  id          String     @id @default(uuid())
+  amount      Float      // Consider Decimal for strict financial apps, Float is fine for this assignment
+  type        RecordType
+  category    String     // e.g., 'Salary', 'Groceries', 'Utilities'
+  date        DateTime   @default(now())
+  notes       String?    // Optional description
+  isDeleted   Boolean    @default(false)
+
+  // Relation to User
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([date])
+  @@index([category])
+}
