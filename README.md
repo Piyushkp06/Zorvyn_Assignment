@@ -33,7 +33,7 @@ This project is a robust, well-structured backend system designed for a Finance 
 
 ### 1. Setup & Installation
 Clone the repository and install the dependencies:
-\\\ash
+\\\bash
 cd server
 npm install
 \\\
@@ -51,13 +51,13 @@ NODE_ENV="development"
 
 ### 3. Start Infrastructure (Database & Cache)
 Spin up PostgreSQL and Redis using Docker:
-\\\ash
+\\\bash
 docker compose up -d
 \\\
 
 ### 4. Database Initialization & Seeding
 Run Prisma migrations to create the schema, then seed the database with initial accounts and financial records:
-\\\ash
+\\\bash
 npx prisma generate
 npx prisma migrate dev
 npm run seed
@@ -65,7 +65,7 @@ npm run seed
 
 ### 5. Run the Server
 Start the development server:
-\\\ash
+\\\bash
 npm run dev
 \\\
 The server will be running at **http://localhost:8000**.
@@ -73,7 +73,7 @@ The server will be running at **http://localhost:8000**.
 ## 🧪 Testing the Application
 ### Unit Tests
 Run the Vitest test suite to verify module logic and functions:
-\\\ash
+\\\bash
 npm run test
 \\\
 
@@ -82,9 +82,9 @@ Use these credentials at the \/api/auth/login\ endpoint to receive a JWT cookie 
 
 | Role | Email | Password | Capabilities |
 |------|-------|----------|--------------|
-| **ADMIN** | \dmin@test.com\ | \password123\ | Full management of users and CRUD records. |
-| **ANALYST** | \nalyst@test.com\ | \password123\ | View dashboard and all financial records. Cannot modify. |
-| **VIEWER** | \iewer@test.com\ | \password123\ | View dashboard summaries only. |
+| **ADMIN** | \admin@test.com\ | \password123\ | Full management of users and CRUD records. |
+| **ANALYST** | \analyst@test.com\ | \password123\ | View dashboard and all financial records. Cannot modify. |
+| **VIEWER** | \viewer@test.com\ | \password123\ | View dashboard summaries only. |
 
 ## 📖 API Documentation & Explanation
 
@@ -120,7 +120,8 @@ For an interactive UI testing playground, visit the Swagger Docs: 👉 **[http:/
   - \
 etBalance\
   - \categoryTotals\ (aggregated amounts grouped cleanly by category & transaction type)
-  - \ecentActivity\ (Fetches the 5 most recent transactions)
+  - \
+ecentActivity\ (Fetches the 5 most recent transactions)
 
 ## 🏗️ Project Architecture
 \\\	ext
@@ -150,5 +151,6 @@ server/
    - *Decision*: Prisma ORM + PostgreSQL.
    - *Tradeoff*: Adds a slight performance and dependency overhead compared to writing raw SQL \pg\ queries string-by-string. However, it overwhelmingly pays off through unmatched developer experience, robust database typing, bulletproof automated migrations, schema visibility (via Prisma Studio), and rapid iteration speeds.
 3. **Redis vs. Standard Memory Rate Limiting**:
-   - *Decision*: Redis (\express-rate-limit\ paired with \ate-limit-redis\).
+   - *Decision*: Redis (\express-rate-limit\ paired with \
+ate-limit-redis\).
    - *Tradeoff*: Requires booting and mapping an extra Docker container (Redis), but structurally ensures that the API rate limit scales perfectly if the Node.js backend were to be horizontally scaled across multiple cloud instances (unlike standard memory stores which are isolated to a single Node process).
